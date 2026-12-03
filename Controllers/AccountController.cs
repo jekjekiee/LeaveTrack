@@ -167,6 +167,8 @@ public class AccountController : Controller
     {
         ViewData["Departments"] = new SelectList(
             await _db.Departments.OrderBy(d => d.Name).ToListAsync(), "Id", "Name", selected);
+
+        ViewData["Positions"] = new SelectList(Positions.All);
     }
 
     private async Task ValidateUniquenessAsync(RegisterViewModel model)

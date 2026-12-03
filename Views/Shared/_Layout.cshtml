@@ -34,6 +34,7 @@
                         <a asp-controller="LeaveRequests" asp-action="Index" class="@(controller == "LeaveRequests" ? "active" : "")">Leave</a>
                         <a asp-controller="OvertimeRequests" asp-action="Index" class="@(controller == "OvertimeRequests" ? "active" : "")">Overtime</a>
                         <a asp-controller="UndertimeRequests" asp-action="Index" class="@(controller == "UndertimeRequests" ? "active" : "")">Undertime</a>
+                        <a asp-controller="Profile" asp-action="Index" class="@(controller == "Profile" ? "active" : "")">My Profile</a>
                         @if (isAdmin)
                         {
                             <a asp-controller="Employees" asp-action="Index" class="@(controller == "Employees" ? "active" : "")">Employees</a>

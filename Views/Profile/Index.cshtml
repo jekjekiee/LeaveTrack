@@ -1,0 +1,75 @@
+@model Employee
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">@Model.Department?.Name</div>
+        <h1>@Model.FullName</h1>
+        <p>@Model.Position · @Model.EmployeeCode</p>
+    </div>
+    <a class="btn btn-ghost" asp-controller="Home" asp-action="Index">Back to dashboard</a>
+</div>
+
+<div class="grid grid-2">
+    <section class="card-panel">
+        <h2 class="mb-3">My information</h2>
+        <dl class="detail-list">
+            <dt>Employee no.</dt>
+            <dd>@Model.EmployeeCode</dd>
+            <dt>Department</dt>
+            <dd>@Model.Department?.Name</dd>
+            <dt>Position</dt>
+            <dd>@Model.Position</dd>
+            <dt>Email</dt>
+            <dd>@Model.Email</dd>
+            <dt>Phone</dt>
+            <dd>@(string.IsNullOrEmpty(Model.Phone) ? "—" : Model.Phone)</dd>
+            <dt>Date hired</dt>
+            <dd>@Model.HireDate.ToString("MMMM d, yyyy")</dd>
+            <dt>Username</dt>
+            <dd>@Model.Username</dd>
+            <dt>Role</dt>
+            <dd>@Model.Role</dd>
+            <dt>Status</dt>
+            <dd>
+                @if (Model.IsActive)
+                {
+                    <span class="badge-status badge-approved">Active</span>
+                }
+                else
+                {
+                    <span class="badge-status badge-rejected">Inactive</span>
+                }
+            </dd>
+        </dl>
+    </section>
+
+    <section class="card-panel">
+        <h2 class="mb-3">My leave credits (@DateTime.Today.Year)</h2>
+        @if (!Model.LeaveBalances.Any(b => b.Year == DateTime.Today.Year))
+        {
+            <div class="empty-state">No credits recorded.</div>
+        }
+        else
+        {
+            <table class="table-clean">
+                <thead><tr><th>Type</th><th>Entitlement</th><th>Used</th><th>Remaining</th></tr></thead>
+                <tbody>
+                    @foreach (var balance in Model.LeaveBalances
+                        .Where(b => b.Year == DateTime.Today.Year)
+                        .OrderBy(b => b.LeaveType?.Name))
+                    {
+                        <tr>
+                            <td>@balance.LeaveType?.Name</td>
+                            <td>@balance.Entitlement.ToString("0.#")</td>
+                            <td>@balance.Used.ToString("0.#")</td>
+                            <td class="cell-strong">@balance.Remaining.ToString("0.#")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>

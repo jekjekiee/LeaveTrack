@@ -1,0 +1,54 @@
+@model LeaveManagement.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-card">
+    <div class="brand">
+        <span class="brand-mark">LT</span> LeaveTrack
+    </div>
+    <h1>Welcome back</h1>
+    <p class="muted mb-4" style="font-size:.9rem;">
+        Sign in to file and track leave, overtime and undertime requests.
+    </p>
+
+    <form asp-action="Login" method="post" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label"></label>
+            <input asp-for="Username" class="form-control" autocomplete="username" autofocus placeholder="e.g. admin" />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Your password" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label" style="font-size:.85rem;"></label>
+        </div>
+
+        <button type="submit" class="btn btn-accent w-100">Sign in</button>
+    </form>
+
+    <div class="demo-box">
+        <strong>Demo accounts</strong> (password <code>Password123!</code>)<br />
+        <code>admin</code> — administrator &nbsp;·&nbsp; <code>maria.santos</code> — manager<br />
+        <code>juan.delacruz</code> — employee
+    </div>
+
+    <p class="text-center mt-3 mb-0" style="font-size:.82rem;">
+        No account yet? <a asp-action="Register">Create one</a> &nbsp;·&nbsp;
+        <a asp-controller="Home" asp-action="About">About this application</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,45 @@
+@model IEnumerable<LeaveManagement.Models.Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Administration</div>
+        <h1>Departments</h1>
+        <p>Organisational units used when assigning employees.</p>
+    </div>
+    <a class="btn btn-accent" asp-action="Create">Add department</a>
+</div>
+
+<section class="card-panel">
+    <div class="table-wrap">
+        <table class="table-clean">
+            <thead>
+                <tr><th>Department</th><th>Code</th><th>Description</th><th>Employees</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="empty-state">No departments yet.</td></tr>
+                }
+                else
+                {
+                    foreach (var department in Model)
+                    {
+                        <tr>
+                            <td class="cell-strong">@department.Name</td>
+                            <td><span class="pill">@department.Code</span></td>
+                            <td class="muted">@department.Description</td>
+                            <td>@department.Employees.Count</td>
+                            <td class="text-end">
+                                <a class="btn btn-ghost btn-xs" asp-action="Edit" asp-route-id="@department.Id">Edit</a>
+                                <a class="btn btn-danger-soft btn-xs" asp-action="Delete" asp-route-id="@department.Id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

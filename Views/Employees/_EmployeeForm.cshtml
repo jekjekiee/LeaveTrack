@@ -1,0 +1,80 @@
+@model LeaveManagement.ViewModels.EmployeeFormViewModel
+@{
+    var departments = ViewData["Departments"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
+    var isEdit = Model.Id != 0;
+}
+
+<div class="mb-3">
+    <span asp-validation-for="EmployeeCode" class="field-error"></span>
+</div>
+<div class="grid grid-2">
+    <div>
+        <label asp-for="EmployeeCode" class="form-label"></label>
+        <input asp-for="EmployeeCode" class="form-control" placeholder="EMP-0013" />
+        <span asp-validation-for="EmployeeCode" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" class="form-select" asp-items="departments">
+            <option value="0">— Select department —</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" placeholder="name@company.com" />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" placeholder="0917-000-0000" />
+        <span asp-validation-for="Phone" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Position" class="form-label"></label>
+        <input asp-for="Position" class="form-control" />
+        <span asp-validation-for="Position" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="HireDate" class="form-label"></label>
+        <input asp-for="HireDate" type="date" class="form-control" />
+        <span asp-validation-for="HireDate" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Username" class="form-label"></label>
+        <input asp-for="Username" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Username" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" class="form-select" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+        <span asp-validation-for="Role" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="new-password"
+               placeholder="@(isEdit ? "Leave blank to keep the current password" : "At least 8 characters")" />
+        <span asp-validation-for="Password" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="ConfirmPassword" class="form-label"></label>
+        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+    </div>
+</div>
+
+<div class="form-check mt-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+    <div class="form-text">Inactive accounts keep their history but cannot sign in.</div>
+</div>

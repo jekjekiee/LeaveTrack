@@ -1,0 +1,61 @@
+@model LeaveManagement.Models.OvertimeRequest
+@{
+    ViewData["Title"] = $"Review Overtime #{Model.Id}";
+    var advice = ViewData["Advice"] as LeaveManagement.Services.ReviewAdvice;
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Review · overtime request #@Model.Id</div>
+        <h1>@Model.Employee?.FullName</h1>
+        <p>@Model.Date.ToString("MMMM d, yyyy") · @Model.Hours.ToString("0.#") hour(s)</p>
+    </div>
+    <partial name="_StatusBadge" model="Model.Status" />
+</div>
+
+<div class="grid grid-2">
+    <section class="card-panel">
+        <h2 class="mb-3">Request summary</h2>
+        <dl class="detail-list">
+            <dt>Department</dt><dd>@Model.Employee?.Department?.Name</dd>
+            <dt>Position</dt><dd>@Model.Employee?.Position</dd>
+            <dt>Date</dt><dd>@Model.Date.ToString("MMMM d, yyyy")</dd>
+            <dt>Hours</dt><dd>@Model.Hours.ToString("0.#")</dd>
+            <dt>Filed on</dt><dd>@Model.FiledAt.ToString("MMMM d, yyyy h:mm tt")</dd>
+            <dt>Reason</dt><dd>@Model.Reason</dd>
+        </dl>
+
+        @if (advice is not null)
+        {
+            <div class="mt-4"><partial name="_Advice" model="advice" /></div>
+        }
+    </section>
+
+    <section class="card-panel">
+        <h2 class="mb-3">Decision</h2>
+        <form asp-action="Review" asp-route-id="@Model.Id" method="post">
+            <div class="mb-3">
+                <label class="form-label">Decision</label>
+                <div class="d-flex gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="approve" id="approve" value="true" checked />
+                        <label class="form-check-label" for="approve">Approve</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="approve" id="reject" value="false" />
+                        <label class="form-check-label" for="reject">Reject</label>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="remarks">Remarks</label>
+                <textarea class="form-control" id="remarks" name="remarks" rows="4" maxlength="300"
+                          placeholder="Optional note for the employee.">@advice?.SuggestedRemarks</textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-accent">Submit decision</button>
+                <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,40 @@
+@model LeaveManagement.Models.Department
+@{
+    ViewData["Title"] = "Add department";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Departments</div>
+        <h1>Add department</h1>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:640px;">
+    <form asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Customer Support" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" placeholder="e.g. CS" maxlength="10" />
+            <span asp-validation-for="Code" class="field-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="field-error"></span>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Save department</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

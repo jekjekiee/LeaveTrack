@@ -1,0 +1,89 @@
+@model IEnumerable<LeaveManagement.Models.OvertimeRequest>
+@{
+    ViewData["Title"] = "Overtime Requests";
+    bool canReview = (bool)(ViewData["CanReview"] ?? false);
+    var statuses = ViewData["Statuses"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
+    var employees = ViewData["Employees"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Requests</div>
+        <h1>Overtime requests</h1>
+        <p>@(canReview ? "All overtime filings. Pending items are listed first." : "Your overtime filings and their status.")</p>
+    </div>
+    <a class="btn btn-accent" asp-action="Create">File overtime</a>
+</div>
+
+<section class="card-panel">
+    <form method="get" asp-action="Index" class="filters mb-3">
+        <div>
+            <label class="form-label" for="status">Status</label>
+            <select id="status" name="status" class="form-select" asp-items="statuses">
+                <option value="">All statuses</option>
+            </select>
+        </div>
+        @if (canReview)
+        {
+            <div>
+                <label class="form-label" for="employeeId">Employee</label>
+                <select id="employeeId" name="employeeId" class="form-select" asp-items="employees">
+                    <option value="">All employees</option>
+                </select>
+            </div>
+        }
+        <button type="submit" class="btn btn-ghost">Apply</button>
+        <a class="btn btn-ghost" asp-action="Index">Reset</a>
+    </form>
+
+    <div class="table-wrap">
+        <table class="table-clean">
+            <thead>
+                <tr>
+                    @if (canReview) { <th>Employee</th> }
+                    <th>Date</th>
+                    <th>Hours</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="@(canReview ? 6 : 5)" class="empty-state">No overtime requests found.</td></tr>
+                }
+                else
+                {
+                    foreach (var request in Model)
+                    {
+                        <tr>
+                            @if (canReview)
+                            {
+                                <td>
+                                    <div class="cell-strong">@request.Employee?.FullName</div>
+                                    <div class="cell-sub">@request.Employee?.Department?.Name</div>
+                                </td>
+                            }
+                            <td>@request.Date.ToString("MMM d, yyyy")</td>
+                            <td class="cell-strong">@request.Hours.ToString("0.#")</td>
+                            <td class="muted" style="max-width:320px;">@request.Reason</td>
+                            <td><partial name="_StatusBadge" model="request.Status" /></td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-ghost btn-xs" asp-action="Details" asp-route-id="@request.Id">View</a>
+                                @if (canReview && request.Status == RequestStatus.Pending)
+                                {
+                                    <a class="btn btn-accent btn-xs" asp-action="Review" asp-route-id="@request.Id">Review</a>
+                                }
+                                else if (request.Status == RequestStatus.Pending)
+                                {
+                                    <a class="btn btn-ghost btn-xs" asp-action="Edit" asp-route-id="@request.Id">Edit</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

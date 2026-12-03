@@ -1,0 +1,27 @@
+@model LeaveManagement.ViewModels.EmployeeFormViewModel
+@{
+    ViewData["Title"] = "Add employee";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Employees</div>
+        <h1>Add employee</h1>
+        <p>Create a profile and sign-in account. Yearly leave credits are granted automatically.</p>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:900px;">
+    <form asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <partial name="_EmployeeForm" model="Model" />
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Save employee</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

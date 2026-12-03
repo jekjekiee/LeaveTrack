@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LeaveManagement", "LeaveManagement.csproj", "{81DBD1FA-3A5B-4681-8DBA-04582A7DC02F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LeaveManagement.Tests", "tests\LeaveManagement.Tests.csproj", "{57F6BAC9-8702-4F73-9FB6-51574847FECD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{81DBD1FA-3A5B-4681-8DBA-04582A7DC02F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81DBD1FA-3A5B-4681-8DBA-04582A7DC02F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81DBD1FA-3A5B-4681-8DBA-04582A7DC02F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81DBD1FA-3A5B-4681-8DBA-04582A7DC02F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{57F6BAC9-8702-4F73-9FB6-51574847FECD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57F6BAC9-8702-4F73-9FB6-51574847FECD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57F6BAC9-8702-4F73-9FB6-51574847FECD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57F6BAC9-8702-4F73-9FB6-51574847FECD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,99 @@
+@using LeaveManagement.Services
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var requestToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    bool isAdmin = User.IsInRole("Admin");
+    bool isReviewer = User.CanReview();
+    var name = User.GetDisplayName();
+    var initials = string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2).Select(p => p[0]));
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · LeaveTrack</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <meta name="csrf-token" content="@requestToken" />
+</head>
+<body>
+    <header class="site-nav">
+        <div class="container">
+            <nav class="d-flex align-items-center justify-content-between py-2">
+                <a class="brand" asp-controller="Home" asp-action="@(User.Identity?.IsAuthenticated == true ? "Index" : "About")">
+                    <span class="brand-mark">LT</span> LeaveTrack
+                </a>
+
+                <div class="nav-links" id="navLinks">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Home" asp-action="Index" class="@(controller == "Home" ? "active" : "")">Dashboard</a>
+                        <a asp-controller="LeaveRequests" asp-action="Index" class="@(controller == "LeaveRequests" ? "active" : "")">Leave</a>
+                        <a asp-controller="OvertimeRequests" asp-action="Index" class="@(controller == "OvertimeRequests" ? "active" : "")">Overtime</a>
+                        <a asp-controller="UndertimeRequests" asp-action="Index" class="@(controller == "UndertimeRequests" ? "active" : "")">Undertime</a>
+                        @if (isAdmin)
+                        {
+                            <a asp-controller="Employees" asp-action="Index" class="@(controller == "Employees" ? "active" : "")">Employees</a>
+                            <a asp-controller="Departments" asp-action="Index" class="@(controller == "Departments" ? "active" : "")">Departments</a>
+                            <a asp-controller="LeaveTypes" asp-action="Index" class="@(controller == "LeaveTypes" ? "active" : "")">Leave Types</a>
+                        }
+                        <a asp-controller="Home" asp-action="About" class="@(controller == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")">About</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Home" asp-action="About">About</a>
+                        <a asp-controller="Home" asp-action="Contact">Contact</a>
+                        <a asp-controller="Account" asp-action="Login">Sign in</a>
+                    }
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="user-chip d-none d-sm-flex">
+                            <div>
+                                <div class="name">@name</div>
+                                <div class="role">@(isAdmin ? "Administrator" : isReviewer ? "Manager" : "Employee")</div>
+                            </div>
+                            <span class="avatar">@initials</span>
+                        </div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                            <button type="submit" class="btn btn-ghost btn-xs">Sign out</button>
+                        </form>
+                    }
+                    <button class="nav-toggle" type="button" aria-label="Toggle navigation"
+                            onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert-soft alert-success mb-3">@success</div>
+        }
+        @if (TempData["Error"] is string failure)
+        {
+            <div class="alert-soft alert-error mb-3">@failure</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span>LeaveTrack · Employee Leave &amp; Overtime Management System</span>
+            <span>ASP.NET Core MVC · MySQL</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

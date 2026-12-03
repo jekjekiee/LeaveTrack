@@ -1,0 +1,26 @@
+@model LeaveManagement.Models.LeaveRequest
+@{
+    ViewData["Title"] = "Edit Leave Request";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Leave request #@Model.Id</div>
+        <h1>Edit request</h1>
+        <p>Only pending requests can be changed. Submitting keeps it in the review queue.</p>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:900px;">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+        <partial name="_LeaveForm" model="Model" />
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Save changes</button>
+            <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

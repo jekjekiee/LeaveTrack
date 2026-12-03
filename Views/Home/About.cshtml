@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<section class="hero">
+    <div class="small-caps">About the application</div>
+    <h1>LeaveTrack</h1>
+    <p>
+        An employee leave and overtime management system built with ASP.NET Core MVC and MySQL.
+        Employees file leave, overtime and undertime requests; managers and administrators review
+        them; and every decision is kept in an auditable history.
+    </p>
+</section>
+
+<div class="grid grid-2">
+    <section class="card-panel">
+        <h2>What it does</h2>
+        <ul class="mb-0" style="padding-left:1.1rem;">
+            <li>Employee directory with departments, positions and account roles.</li>
+            <li>Leave filing with monthly credits and automatic balance deduction on approval.</li>
+            <li>Overtime and undertime requests with date, duration and reason.</li>
+            <li>Manager review queue with approve / reject and remarks.</li>
+            <li>SmartReview, a rule-based decision-support assistant for approvers.</li>
+        </ul>
+    </section>
+
+    <section class="card-panel">
+        <h2>Technology</h2>
+        <dl class="detail-list">
+            <dt>Framework</dt><dd>ASP.NET Core 8 · MVC</dd>
+            <dt>Language</dt><dd>C# 12</dd>
+            <dt>ORM</dt><dd>Entity Framework Core (Pomelo MySQL)</dd>
+            <dt>Database</dt><dd>MySQL 8 / MariaDB</dd>
+            <dt>Front end</dt><dd>Razor views, Bootstrap 5, custom CSS, AJAX</dd>
+            <dt>Testing</dt><dd>xUnit</dd>
+        </dl>
+    </section>
+
+    <section class="card-panel">
+        <h2>About the author</h2>
+        <p class="muted mb-2">
+            Final project submission for the ASP.NET MVC web application requirement.
+        </p>
+        <dl class="detail-list">
+            <dt>Student</dt><dd>JeoLee</dd>
+            <dt>Course / Section</dt><dd>BS Information Technology - 3B</dd>
+            <dt>Instructor</dt><dd>Instructor Name</dd>
+            <dt>School year</dt><dd>@DateTime.Today.Year</dd>
+        </dl>
+        <p class="form-text mt-3 mb-0">Edit <code>Views/Home/About.cshtml</code> to put your own details here.</p>
+    </section>
+
+    <section class="card-panel">
+        <h2>Design notes</h2>
+        <p class="muted">
+            The interface follows a single rule: one accent colour, generous spacing and no visual
+            noise. Records use tables, actions use quiet buttons, and status is always shown as a
+            small labelled pill so a reviewer can scan a queue at a glance.
+        </p>
+        <a class="btn btn-ghost btn-xs" asp-controller="Home" asp-action="Contact">Contact</a>
+    </section>
+</div>

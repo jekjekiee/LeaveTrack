@@ -1,0 +1,43 @@
+@model IEnumerable<LeaveManagement.Models.LeaveType>
+@{
+    ViewData["Title"] = "Leave Types";
+    var usage = ViewData["Usage"] as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Administration</div>
+        <h1>Leave types</h1>
+        <p>Categories, default yearly credits and document requirements.</p>
+    </div>
+    <a class="btn btn-accent" asp-action="Create">Add leave type</a>
+</div>
+
+<section class="card-panel">
+    <div class="table-wrap">
+        <table class="table-clean">
+            <thead>
+                <tr><th>Leave type</th><th>Default days</th><th>Paid</th><th>Document</th><th>Requests</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var type in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="cell-strong">@type.Name</div>
+                            <div class="cell-sub">@type.Description</div>
+                        </td>
+                        <td>@type.DefaultDays</td>
+                        <td>@(type.IsPaid ? "Yes" : "No")</td>
+                        <td>@(type.RequiresDocument ? "Required" : "—")</td>
+                        <td>@(usage.TryGetValue(type.Id, out var count) ? count : 0)</td>
+                        <td class="text-end">
+                            <a class="btn btn-ghost btn-xs" asp-action="Edit" asp-route-id="@type.Id">Edit</a>
+                            <a class="btn btn-danger-soft btn-xs" asp-action="Delete" asp-route-id="@type.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

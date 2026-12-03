@@ -1,0 +1,26 @@
+@model LeaveManagement.Services.ReviewAdvice
+@{
+    var css = Model.Recommendation switch
+    {
+        "Approve" => "advice-approve",
+        "Reject" => "advice-reject",
+        _ => "advice-review"
+    };
+}
+<div class="advice">
+    <div class="advice-head">
+        <div>
+            <div class="small-caps">SmartReview suggestion</div>
+            <div class="muted" style="font-size:.78rem;">Rule-based analysis of balance, calendar and reason</div>
+        </div>
+        <span class="advice-badge @css">@Model.Recommendation · @Model.Confidence%</span>
+    </div>
+    <div class="confidence"><span style="width:@(Model.Confidence)%"></span></div>
+    <ul>
+        @foreach (var reason in Model.Reasons)
+        {
+            <li>@reason</li>
+        }
+    </ul>
+    <p class="form-text mt-2 mb-0">Suggested remarks: @Model.SuggestedRemarks</p>
+</div>

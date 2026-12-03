@@ -1,0 +1,200 @@
+@model LeaveManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var totalBalance = Model.Balances.Sum(b => b.Remaining);
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">@Model.Department · @Model.RoleName</div>
+        <h1>Good day, @Model.FullName.Split(' ')[0]</h1>
+        <p>Here is your attendance picture for @Model.Year.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-accent" asp-controller="LeaveRequests" asp-action="Create">File leave</a>
+        <a class="btn btn-ghost" asp-controller="OvertimeRequests" asp-action="Create">File overtime</a>
+    </div>
+</div>
+
+<div class="grid grid-4 mb-3">
+    <div class="stat">
+        <div class="label">Leave credits left</div>
+        <div class="value">@totalBalance.ToString("0.#")</div>
+        <div class="hint">Across all leave types</div>
+    </div>
+    <div class="stat">
+        <div class="label">My pending requests</div>
+        <div class="value" data-queue-count="mine">@Model.MyPendingCount</div>
+        <div class="hint">Waiting for approval</div>
+    </div>
+    @if (Model.CanReview)
+    {
+        <div class="stat">
+            <div class="label">Team queue</div>
+            <div class="value" data-queue-count="total">@Model.TeamPendingCount</div>
+            <div class="hint">Requests awaiting review</div>
+        </div>
+        <div class="stat">
+            <div class="label">Active employees</div>
+            <div class="value">@Model.TeamEmployeesCount</div>
+            <div class="hint">Across all departments</div>
+        </div>
+    }
+    else
+    {
+        <div class="stat">
+            <div class="label">Leave pending</div>
+            <div class="value">@Model.MyLeaveRequests.Count(r => r.Status == RequestStatus.Pending)</div>
+            <div class="hint">Of your last 5 leave filings</div>
+        </div>
+        <div class="stat">
+            <div class="label">Overtime pending</div>
+            <div class="value">@Model.MyOvertimeRequests.Count(r => r.Status == RequestStatus.Pending)</div>
+            <div class="hint">Of your last 3 filings</div>
+        </div>
+    }
+</div>
+
+<div class="grid grid-2">
+    <section class="card-panel">
+        <div class="card-title">
+            <h2>Leave balances</h2>
+            <span class="pill">@Model.Year</span>
+        </div>
+
+        @if (!Model.Balances.Any())
+        {
+            <div class="empty-state">No leave credits are recorded for this year yet.</div>
+        }
+        else
+        {
+            foreach (var balance in Model.Balances)
+            {
+                var usedPercent = balance.Entitlement == 0 ? 0 : Math.Min(100, (double)(balance.Used / balance.Entitlement) * 100);
+                <div class="balance-row">
+                    <div style="min-width:150px;">
+                        <div class="cell-strong">@balance.LeaveType</div>
+                        <div class="cell-sub">@(balance.IsPaid ? "Paid" : "Unpaid") · @balance.Entitlement day(s) / year</div>
+                    </div>
+                    <div class="flex-grow-1 d-none d-sm-block">
+                        <div class="meter"><span style="width:@usedPercent.ToString("0")%"></span></div>
+                    </div>
+                    <div class="text-end" style="min-width:80px;">
+                        <div class="cell-strong">@balance.Remaining.ToString("0.#")</div>
+                        <div class="cell-sub">remaining</div>
+                    </div>
+                </div>
+            }
+        }
+    </section>
+
+    <section class="card-panel">
+        <div class="card-title">
+            <h2>My recent leave</h2>
+            <a asp-controller="LeaveRequests" asp-action="Index">View all</a>
+        </div>
+
+        @if (!Model.MyLeaveRequests.Any())
+        {
+            <div class="empty-state">
+                You have not filed any leave yet.
+                <div class="mt-2"><a class="btn btn-ghost btn-xs" asp-controller="LeaveRequests" asp-action="Create">File your first leave</a></div>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table-clean">
+                    <thead>
+                        <tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var request in Model.MyLeaveRequests)
+                        {
+                            <tr>
+                                <td><a asp-controller="LeaveRequests" asp-action="Details" asp-route-id="@request.Id">@request.LeaveType?.Name</a></td>
+                                <td>@request.StartDate.ToString("MMM d") – @request.EndDate.ToString("MMM d, yyyy")</td>
+                                <td>@request.Days</td>
+                                <td><partial name="_StatusBadge" model="request.Status" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>
+
+@if (Model.CanReview)
+{
+    <section class="card-panel mt-3">
+        <div class="card-title">
+            <div>
+                <h2>Review queue</h2>
+                <div class="cell-sub">Loaded live with AJAX — approve or reject without leaving the dashboard.</div>
+            </div>
+            <button class="btn btn-ghost btn-xs" type="button" onclick="window.location.reload()">Refresh</button>
+        </div>
+        <div id="reviewQueue">
+            <div class="empty-state">Loading pending requests…</div>
+        </div>
+    </section>
+}
+
+<div class="grid grid-2 mt-3">
+    <section class="card-panel">
+        <div class="card-title">
+            <h2>Recent overtime</h2>
+            <a asp-controller="OvertimeRequests" asp-action="Index">View all</a>
+        </div>
+        @if (!Model.MyOvertimeRequests.Any())
+        {
+            <div class="empty-state">No overtime filed yet.</div>
+        }
+        else
+        {
+            <table class="table-clean">
+                <tbody>
+                    @foreach (var request in Model.MyOvertimeRequests)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-strong">@request.Date.ToString("MMM d, yyyy")</div>
+                                <div class="cell-sub">@request.Hours hour(s)</div>
+                            </td>
+                            <td class="text-end"><partial name="_StatusBadge" model="request.Status" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="card-panel">
+        <div class="card-title">
+            <h2>Recent undertime</h2>
+            <a asp-controller="UndertimeRequests" asp-action="Index">View all</a>
+        </div>
+        @if (!Model.MyUndertimeRequests.Any())
+        {
+            <div class="empty-state">No undertime filed yet.</div>
+        }
+        else
+        {
+            <table class="table-clean">
+                <tbody>
+                    @foreach (var request in Model.MyUndertimeRequests)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-strong">@request.Date.ToString("MMM d, yyyy")</div>
+                                <div class="cell-sub">@LeaveCalculator.FormatTime(request.FromTime) – @LeaveCalculator.FormatTime(request.ToTime) · @request.Hours hour(s)</div>
+                            </td>
+                            <td class="text-end"><partial name="_StatusBadge" model="request.Status" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>

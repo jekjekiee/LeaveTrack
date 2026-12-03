@@ -1,0 +1,23 @@
+@model LeaveManagement.Models.Department
+@{
+    ViewData["Title"] = "Delete department";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Departments</div>
+        <h1>Delete department</h1>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:620px;">
+    <p>Delete <strong>@Model.Name</strong> (@Model.Code)?</p>
+    <p class="form-text">
+        Departments with assigned employees cannot be deleted.
+        This department currently has @Model.Employees.Count employee(s).
+    </p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-danger-soft">Yes, delete</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </form>
+</section>

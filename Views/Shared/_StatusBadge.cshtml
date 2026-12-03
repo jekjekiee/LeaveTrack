@@ -1,0 +1,10 @@
+@model LeaveManagement.Models.RequestStatus
+@{
+    var css = Model switch
+    {
+        LeaveManagement.Models.RequestStatus.Approved => "badge-approved",
+        LeaveManagement.Models.RequestStatus.Rejected => "badge-rejected",
+        _ => "badge-pending"
+    };
+}
+<span class="badge-status @css">@Model</span>

@@ -1,0 +1,30 @@
+@model LeaveManagement.Models.LeaveType
+@{
+    ViewData["Title"] = "Delete leave type";
+    var requestCount = (int)(ViewData["RequestCount"] ?? 0);
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Leave types</div>
+        <h1>Delete leave type</h1>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:620px;">
+    <p>Delete <strong>@Model.Name</strong>?</p>
+    <p class="form-text">
+        @if (requestCount > 0)
+        {
+            <text>This leave type is used by @requestCount request(s) and cannot be deleted.</text>
+        }
+        else
+        {
+            <text>This leave type has no requests and can be safely deleted.</text>
+        }
+    </p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-danger-soft" @(requestCount > 0 ? "disabled" : "")>Yes, delete</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </form>
+</section>

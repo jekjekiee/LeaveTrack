@@ -1,0 +1,20 @@
+@model LeaveManagement.Models.OvertimeRequest
+@{
+    ViewData["Title"] = "Cancel Overtime Request";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Overtime request #@Model.Id</div>
+        <h1>Cancel this request?</h1>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:620px;">
+    <p>@Model.Date.ToString("MMMM d, yyyy") · @Model.Hours.ToString("0.#") hour(s)</p>
+    <p class="form-text">Cancelling permanently removes this pending request.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-danger-soft">Yes, cancel request</button>
+        <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.Id">Keep request</a>
+    </form>
+</section>

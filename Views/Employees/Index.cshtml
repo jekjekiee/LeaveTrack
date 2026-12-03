@@ -1,0 +1,85 @@
+@model IEnumerable<LeaveManagement.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+    int? departmentId = ViewData["DepartmentId"] as int?;
+    var departments = ViewData["Departments"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
+}
+<div class="page-header">
+    <div>
+        <div class="small-caps">Administration</div>
+        <h1>Employees</h1>
+        <p>Profiles, departments, roles and account status.</p>
+    </div>
+    <a class="btn btn-accent" asp-action="Create">Add employee</a>
+</div>
+
+<section class="card-panel">
+    <form method="get" asp-action="Index" class="filters mb-3">
+        <div>
+            <label class="form-label" for="employeeSearch">Search</label>
+            <input id="employeeSearch" name="q" value="@ViewData["Query"]" class="form-control"
+                   placeholder="Name, employee no. or position" autocomplete="off" />
+        </div>
+        <div>
+            <label class="form-label" for="departmentFilter">Department</label>
+            <select id="departmentFilter" name="departmentId" class="form-select" asp-items="departments">
+                <option value="">All departments</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-ghost">Filter</button>
+        <a class="btn btn-ghost" asp-action="Index">Reset</a>
+        <span class="form-text ms-auto">Matching records: <strong id="employeeCount">@Model.Count()</strong></span>
+    </form>
+
+    <div class="table-wrap">
+        <table class="table-clean">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="empty-state">No employees match your search.</td></tr>
+                }
+                else
+                {
+                    foreach (var employee in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-strong">@employee.FullName</div>
+                                <div class="cell-sub">@employee.EmployeeCode · @employee.Email</div>
+                            </td>
+                            <td>@employee.Department?.Name</td>
+                            <td>
+                                <div>@employee.Position</div>
+                                <div class="cell-sub">@employee.Role</div>
+                            </td>
+                            <td>
+                                @if (employee.IsActive)
+                                {
+                                    <span class="badge-status badge-approved">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-rejected">Inactive</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-ghost btn-xs" asp-action="Details" asp-route-id="@employee.Id">View</a>
+                                <a class="btn btn-ghost btn-xs" asp-action="Edit" asp-route-id="@employee.Id">Edit</a>
+                                <a class="btn btn-danger-soft btn-xs" asp-action="Delete" asp-route-id="@employee.Id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

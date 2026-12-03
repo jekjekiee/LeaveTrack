@@ -1,0 +1,26 @@
+@model LeaveManagement.Models.LeaveRequest
+@{
+    ViewData["Title"] = "File Leave";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Leave</div>
+        <h1>File a leave request</h1>
+        <p>Weekends are excluded automatically and credits are deducted once approved.</p>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:900px;">
+    <form asp-action="Create" method="post" novalidate>
+        <partial name="_LeaveForm" model="Model" />
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Submit request</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

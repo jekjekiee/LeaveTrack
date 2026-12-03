@@ -1,0 +1,26 @@
+@model LeaveManagement.Models.Employee
+@{
+    ViewData["Title"] = "Delete employee";
+}
+
+<div class="page-header">
+    <div>
+        <div class="small-caps">Employees</div>
+        <h1>Delete employee</h1>
+        <p>This permanently removes the profile and its leave credits.</p>
+    </div>
+</div>
+
+<section class="card-panel" style="max-width:620px;">
+    <p>
+        Delete <strong>@Model.FullName</strong> (@Model.EmployeeCode, @Model.Department?.Name)?
+    </p>
+    <p class="form-text">
+        Employees with existing requests cannot be deleted so the audit trail stays intact.
+        Set the account to inactive instead.
+    </p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-danger-soft">Yes, delete</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </form>
+</section>
